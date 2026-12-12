@@ -47,7 +47,7 @@ app.post('/api/images', upload.single('image'), async (req, res) => {
         return res.status(400).json({error: 'Файл не является допустимым изображением'})
     }
     const {watermark, quality} = req.body
-    const dataImage = await processImage(req.file.buffer, {watermark, quality});
+    const dataImage = await processImage(req.file.buffer, {watermarkText: watermark, quality});
 
     let manifest = []
     if (fs.existsSync(manifestPath)) {

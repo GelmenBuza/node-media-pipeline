@@ -54,7 +54,7 @@ async function processImage(buffer, options = {}) {
             position: 'centre',
         }).webp({quality: 75}).toFile(thumbPath);
 
-        let mainImage = await baseImage.clone().resize({width: 1200, withoutEnlargement: true});
+        let mainImage = baseImage.clone().resize({width: 1200, withoutEnlargement: true});
 
         const mainMeta = await mainImage.metadata()
 
